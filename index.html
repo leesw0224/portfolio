@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이수원 | 포트폴리오</title>
+  <!-- Google Fonts & Font Awesome (과제 허용 외부 리소스) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <!-- 외부 CSS 연결 -->
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- 외부 JS 연결 (defer 속성 필수) -->
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- 1. Header & Navigation -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#hero" class="logo">SUWON.LEE</a>
+
+      <nav class="nav" id="nav-menu" aria-label="주 메뉴">
+        <ul class="nav-list">
+          <li><a href="#hero" class="nav-link">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- 다크 모드 토글 버튼 -->
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="다크 모드 전환">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <!-- 모바일 햄버거 메뉴 버튼 -->
+        <button type="button" id="hamburger-btn" class="icon-btn hamburger" aria-label="메뉴 열기" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section -->
+    <section id="hero" class="hero section">
+      <div class="container hero-content">
+        <p class="hero-subtitle">논리적 사고와 AI 기술을 연결하는</p>
+        <h1 class="hero-title">안녕하세요, <span>이수원</span>입니다.</h1>
+        <p class="hero-desc">
+          수학 교육의 논리적 설계 경험을 바탕으로, 실용적인 웹 서비스와 AI 솔루션을 구축하고 있습니다.
+        </p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
+          <a href="#contact" class="btn btn-outline">문의하기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. About Section -->
+    <section id="about" class="about section fade-in">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+          <div class="about-img-wrap">
+            <!-- images 폴더에 실제 프로필 사진을 넣으신 뒤 파일명을 맞춰주세요 -->
+            <img src="images/profile.jpg" alt="이수원 프로필 사진" class="about-img" />
+          </div>
+          <div class="about-text">
+            <h3>교육 현장의 문제를 기술로 해결합니다</h3>
+            <p>
+              오랜 시간 수학을 가르치며 복잡한 개념을 구조화하고 명확하게 전달하는 힘을 길렀습니다.
+              현재는 웹 개발과 AI 기술을 학습하며 교육 운영과 일상의 불편함을 자동화하는 프로젝트를 만들고 있습니다.
+            </p>
+            <ul class="about-info">
+              <li><strong>이름:</strong> 이수원</li>
+              <li><strong>활동 지역:</strong> 경상남도 창원시</li>
+              <li><strong>관심 분야:</strong> Web Front-end, AI 활용 자동화, 에듀테크</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Skills Section -->
+    <section id="skills" class="skills section fade-in">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <i class="fa-brands fa-html5 skill-icon"></i>
+            <h3>HTML5</h3>
+            <p>시맨틱 마크업과 웹 접근성을 고려한 구조 설계</p>
+          </article>
+          <article class="skill-card">
+            <i class="fa-brands fa-css3-alt skill-icon"></i>
+            <h3>CSS3</h3>
+            <p>Flexbox, Grid 및 변수를 활용한 반응형·다크모드 스타일링</p>
+          </article>
+          <article class="skill-card">
+            <i class="fa-brands fa-js skill-icon"></i>
+            <h3>JavaScript (ES6+)</h3>
+            <p>DOM 조작, 이벤트 제어, 비동기 API 통신 및 상태 관리</p>
+          </article>
+          <article class="skill-card">
+            <i class="fa-brands fa-git-alt skill-icon"></i>
+            <h3>Git & GitHub</h3>
+            <p>버전 관리 및 GitHub Pages를 통한 정적 웹 배포</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Projects Section (GitHub API 연동 영역) -->
+    <section id="projects" class="projects section fade-in">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <p class="section-desc">GitHub API를 통해 실시간으로 불러온 저장소 목록입니다.</p>
+
+        <!-- 상태별 UI 컨테이너 (로딩 / 에러 / 빈 상태 / 카드 목록) -->
+        <div id="projects-status" class="status-box" aria-live="polite">
+          <!-- JS에서 로딩 스피너, 에러 메시지+재시도 버튼, 빈 데이터 문구를 동적으로 렌더링 -->
+        </div>
+
+        <div id="projects-grid" class="projects-grid">
+          <!-- JS에서 GitHub API 데이터를 받아 <article class="project-card"> 형태로 렌더링 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Contact Section -->
+    <section id="contact" class="contact section fade-in">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="user-name">이름 <span class="required">*</span></label>
+            <input type="text" id="user-name" name="name" placeholder="성함을 입력해 주세요" required />
+            <small class="error-msg" id="name-error"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="user-email">이메일 <span class="required">*</span></label>
+            <input type="email" id="user-email" name="email" placeholder="example@email.com" required />
+            <small class="error-msg" id="email-error"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="user-message">메시지 <span class="required">*</span></label>
+            <textarea id="user-message" name="message" rows="5" placeholder="문의하실 내용을 입력해 주세요" required></textarea>
+            <small class="error-msg" id="message-error"></small>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">메시지 보내기</button>
+          <p id="form-success" class="success-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 이수원. All rights reserved.</p>
+      <div class="social-links">
+        <a href="https://github.com/leesw0224" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 맨 위로 이동 버튼 (스크롤 300px 이상 시 노출) -->
+  <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="맨 위로 이동">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+</body>
+</html> 
