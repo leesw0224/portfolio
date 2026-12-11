@@ -4,15 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>이수원 | 포트폴리오</title>
-  <!-- Google Fonts & Font Awesome (과제 허용 외부 리소스) -->
+  <!-- Google Fonts & Font Awesome -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   
-  <!-- 외부 CSS 연결 -->
   <link rel="stylesheet" href="css/style.css" />
-  <!-- 외부 JS 연결 (defer 속성 필수) -->
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -32,11 +30,9 @@
       </nav>
 
       <div class="header-actions">
-        <!-- 다크 모드 토글 버튼 -->
         <button type="button" id="theme-toggle" class="icon-btn" aria-label="다크 모드 전환">
           <i class="fa-solid fa-moon"></i>
         </button>
-        <!-- 모바일 햄버거 메뉴 버튼 -->
         <button type="button" id="hamburger-btn" class="icon-btn hamburger" aria-label="메뉴 열기" aria-expanded="false">
           <i class="fa-solid fa-bars"></i>
         </button>
@@ -66,7 +62,6 @@
         <h2 class="section-title">About Me</h2>
         <div class="about-grid">
           <div class="about-img-wrap">
-            <!-- images 폴더에 실제 프로필 사진을 넣으신 뒤 파일명을 맞춰주세요 -->
             <img src="images/profile.jpg" alt="이수원 프로필 사진" class="about-img" />
           </div>
           <div class="about-text">
@@ -114,20 +109,22 @@
       </div>
     </section>
 
-    <!-- 5. Projects Section (GitHub API 연동 영역) -->
+    <!-- 5. Projects Section (GitHub API 연동 + 언어별 필터링) -->
     <section id="projects" class="projects section fade-in">
       <div class="container">
         <h2 class="section-title">Projects</h2>
         <p class="section-desc">GitHub API를 통해 실시간으로 불러온 저장소 목록입니다.</p>
 
-        <!-- 상태별 UI 컨테이너 (로딩 / 에러 / 빈 상태 / 카드 목록) -->
-        <div id="projects-status" class="status-box" aria-live="polite">
-          <!-- JS에서 로딩 스피너, 에러 메시지+재시도 버튼, 빈 데이터 문구를 동적으로 렌더링 -->
+        <!-- 언어별 필터 버튼 컨테이너 (이벤트 위임 적용) -->
+        <div id="projects-filter" class="filter-group" role="group" aria-label="프로젝트 언어 필터">
+          <button type="button" class="filter-btn active" data-lang="ALL">전체</button>
+          <button type="button" class="filter-btn" data-lang="HTML">HTML</button>
+          <button type="button" class="filter-btn" data-lang="JavaScript">JavaScript</button>
+          <button type="button" class="filter-btn" data-lang="Python">Python</button>
         </div>
 
-        <div id="projects-grid" class="projects-grid">
-          <!-- JS에서 GitHub API 데이터를 받아 <article class="project-card"> 형태로 렌더링 -->
-        </div>
+        <div id="projects-status" class="status-box" aria-live="polite"></div>
+        <div id="projects-grid" class="projects-grid"></div>
       </div>
     </section>
 
@@ -139,19 +136,19 @@
           <div class="form-group">
             <label for="user-name">이름 <span class="required">*</span></label>
             <input type="text" id="user-name" name="name" placeholder="성함을 입력해 주세요" required />
-            <small class="error-msg" id="name-error"></small>
+            <small class="error-msg" id="name-error" aria-live="polite"></small>
           </div>
 
           <div class="form-group">
             <label for="user-email">이메일 <span class="required">*</span></label>
             <input type="email" id="user-email" name="email" placeholder="example@email.com" required />
-            <small class="error-msg" id="email-error"></small>
+            <small class="error-msg" id="email-error" aria-live="polite"></small>
           </div>
 
           <div class="form-group">
             <label for="user-message">메시지 <span class="required">*</span></label>
             <textarea id="user-message" name="message" rows="5" placeholder="문의하실 내용을 입력해 주세요" required></textarea>
-            <small class="error-msg" id="message-error"></small>
+            <small class="error-msg" id="message-error" aria-live="polite"></small>
           </div>
 
           <button type="submit" class="btn btn-primary btn-full">메시지 보내기</button>
@@ -173,9 +170,8 @@
     </div>
   </footer>
 
-  <!-- 맨 위로 이동 버튼 (스크롤 300px 이상 시 노출) -->
   <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="맨 위로 이동">
     <i class="fa-solid fa-arrow-up"></i>
   </button>
 </body>
-</html> 
+</html>
