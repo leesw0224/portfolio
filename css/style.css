@@ -680,3 +680,42 @@ img {
     font-size: 3.5rem;
   }
 }
+
+/* =========================================
+   11. 프로젝트 필터 버튼 & 레이아웃 설계 근거
+   - Flexbox 선택 근거: 헤더(.header-inner) 및 필터 버튼(.filter-group)처럼
+     가로 1차원 축을 기준으로 요소 간 간격과 줄바꿈을 유연하게 정렬하기 위해 사용.
+   - Grid 선택 근거: 프로젝트 카드(.projects-grid)는 행과 열의 2차원 격자 구조가
+     필요하며, auto-fit과 minmax(280px, 1fr) 조합으로 뷰포트 너비에 따라 열 개수를
+     동적으로 자동 조절하기 위해 사용.
+   ========================================= */
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.filter-btn {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background-color: var(--card-bg);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filter-btn:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.filter-btn.active {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #ffffff;
+}
