@@ -45,11 +45,13 @@ const fadeElements = document.querySelectorAll('.fade-in');
    ========================================= */
 
 // [흐름 1] 테마 상태 변경 -> 화면 테마 & 아이콘 렌더링
-// data-theme 어트리뷰트를 사용한 이유: CSS 변수([data-theme="dark"])와 결합하여
-// 개별 요소의 클래스를 일일이 토글하지 않고 루트 레벨에서 전체 색상 팔레트를 일괄 전환하기 위함.
+// data-theme 어트리뷰트와 클래스(.dark / .dark-mode)를 함께 토글하여
+// 루트 레벨 CSS 변수 전환과 클래스 기반 테마 적용 흐름을 모두 지원하기 위함.
 const renderTheme = () => {
   const isDark = appState.theme === 'dark';
   document.documentElement.setAttribute('data-theme', appState.theme);
+  document.documentElement.classList.toggle('dark', isDark);
+  document.body.classList.toggle('dark-mode', isDark);
   localStorage.setItem('portfolio-theme', appState.theme);
 
   const icon = themeToggleBtn.querySelector('i');

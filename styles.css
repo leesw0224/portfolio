@@ -30,8 +30,10 @@
   --transition: all 0.3s ease;
 }
 
-/* 다크 모드 CSS 변수 */
-[data-theme="dark"] {
+/* 다크 모드 CSS 변수 (data-theme 속성 및 클래스 토글 병행 지원) */
+[data-theme="dark"],
+:root.dark,
+body.dark-mode {
   --bg-color: #0f172a;
   --bg-secondary: #1e293b;
   --text-color: #f1f5f9;
