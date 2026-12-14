@@ -5,17 +5,33 @@
      데이터를 모아두고 상태 변경 시 전용 render 함수만 호출하도록 설계함.
    ========================================= */
 const GITHUB_USERNAME = 'leesw0224';
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORMSPREE_ID';
+const THEME_STORAGE_KEY = 'portfolio-theme';
+const TYPING_SPEED_MS = 70;
 const SCROLL_HEADER_THRESHOLD = 60;
 const SCROLL_TOP_THRESHOLD = 300;
 const OBSERVER_THRESHOLD = 0.2;
 
+const systemDarkMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+// 저장된 테마가 없으면 시스템 다크 모드(prefers-color-scheme) 설정을 초기값으로 사용
+const getInitialTheme = () => {
+  const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+  if (savedTheme === 'light' || savedTheme === 'dark') {
+    return savedTheme;
+  }
+  return systemDarkMediaQuery.matches ? 'dark' : 'light';
+};
+
 const appState = {
-  theme: localStorage.getItem('portfolio-theme') || 'light',
+  theme: getInitialTheme(),
   isMenuOpen: false,
   repos: [],
   selectedLang: 'ALL', // 프로젝트 언어 필터 상태 ('ALL' | 'HTML' | 'JavaScript' | 'Python')
   fetchStatus: 'idle', // 'loading' | 'success' | 'error' | 'empty'
   errorMessage: '',
+  formStatus: 'idle', // 'idle' | 'submitting' | 'success' | 'error'
+  formMessage: '',
 };
 
 /* =========================================
@@ -27,6 +43,7 @@ const navLinks = document.querySelectorAll('.nav-link');
 const hamburgerBtn = document.querySelector('#hamburger-btn');
 const themeToggleBtn = document.querySelector('#theme-toggle');
 const scrollTopBtn = document.querySelector('#scroll-top-btn');
+const heroTypingEl = document.querySelector('#hero-typing');
 
 const projectsFilter = document.querySelector('#projects-filter');
 const projectsStatus = document.querySelector('#projects-status');
@@ -36,6 +53,7 @@ const contactForm = document.querySelector('#contact-form');
 const nameInput = document.querySelector('#user-name');
 const emailInput = document.querySelector('#user-email');
 const messageInput = document.querySelector('#user-message');
+const contactSubmitBtn = document.querySelector('#contact-submit-btn');
 const formSuccessMsg = document.querySelector('#form-success');
 
 const fadeElements = document.querySelectorAll('.fade-in');
@@ -47,12 +65,14 @@ const fadeElements = document.querySelectorAll('.fade-in');
 // [흐름 1] 테마 상태 변경 -> 화면 테마 & 아이콘 렌더링
 // data-theme 어트리뷰트와 클래스(.dark / .dark-mode)를 함께 토글하여
 // 루트 레벨 CSS 변수 전환과 클래스 기반 테마 적용 흐름을 모두 지원하기 위함.
-const renderTheme = () => {
+const renderTheme = (persist = false) => {
   const isDark = appState.theme === 'dark';
   document.documentElement.setAttribute('data-theme', appState.theme);
   document.documentElement.classList.toggle('dark', isDark);
   document.body.classList.toggle('dark-mode', isDark);
-  localStorage.setItem('portfolio-theme', appState.theme);
+  if (persist) {
+    localStorage.setItem(THEME_STORAGE_KEY, appState.theme);
+  }
 
   const icon = themeToggleBtn.querySelector('i');
   icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
@@ -233,18 +253,137 @@ const validateForm = () => {
   return isNameValid && isEmailValid && isMessageValid;
 };
 
+// [흐름 4] 문의 폼 제출 상태 -> 버튼 및 피드백 메시지 렌더링
+const renderFormStatus = () => {
+  const isSubmitting = appState.formStatus === 'submitting';
+  contactSubmitBtn.disabled = isSubmitting;
+  contactSubmitBtn.textContent = isSubmitting ? '전송 중...' : '메시지 보내기';
+
+  formSuccessMsg.classList.toggle('is-error', appState.formStatus === 'error');
+  formSuccessMsg.textContent = appState.formMessage;
+};
+
+// Formspree API 비동기 문의 전송
+const submitContactForm = async () => {
+  const payload = {
+    name: nameInput.value.trim(),
+    email: emailInput.value.trim(),
+    message: messageInput.value.trim(),
+  };
+
+  appState.formStatus = 'submitting';
+  appState.formMessage = '';
+  renderFormStatus();
+
+  // Formspree ID 미설정 상태에서는 데모 검증 완료 안내로 안전하게 폴백
+  if (!FORMSPREE_ENDPOINT || FORMSPREE_ENDPOINT.includes('YOUR_FORMSPREE_ID')) {
+    appState.formStatus = 'success';
+    appState.formMessage =
+      '입력이 확인되었습니다. (실제 이메일 수신을 위해서는 app.js의 FORMSPREE_ENDPOINT에 Form ID를 설정해 주세요.)';
+    contactForm.reset();
+    renderFormStatus();
+    return;
+  }
+
+  try {
+    const response = await fetch(FORMSPREE_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      throw new Error('메시지 전송 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+    }
+
+    appState.formStatus = 'success';
+    appState.formMessage = '메시지가 성공적으로 전송되었습니다. 감사합니다!';
+    contactForm.reset();
+  } catch (error) {
+    console.error('Formspree 전송 오류:', error);
+    appState.formStatus = 'error';
+    appState.formMessage =
+      error.message || '네트워크 오류로 전송에 실패했습니다. 다시 시도해 주세요.';
+  } finally {
+    renderFormStatus();
+  }
+};
+
+// Hero 섹션 타이핑 효과
+const startTypingEffect = () => {
+  if (!heroTypingEl) return;
+
+  const phrases = [
+    '논리적 사고와 AI 기술을 연결하는',
+    '사용자 중심의 웹 경험을 설계하는',
+    '문제를 구조화해 기술로 해결하는',
+  ];
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    heroTypingEl.textContent = phrases[0];
+    return;
+  }
+
+  let phraseIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+
+  heroTypingEl.textContent = '';
+  heroTypingEl.classList.add('typing-active');
+
+  const tick = () => {
+    const currentPhrase = phrases[phraseIndex];
+
+    if (!isDeleting) {
+      charIndex += 1;
+      heroTypingEl.textContent = currentPhrase.slice(0, charIndex);
+
+      if (charIndex === currentPhrase.length) {
+        isDeleting = true;
+        setTimeout(tick, 1800);
+        return;
+      }
+      setTimeout(tick, TYPING_SPEED_MS);
+    } else {
+      charIndex -= 1;
+      heroTypingEl.textContent = currentPhrase.slice(0, charIndex);
+
+      if (charIndex === 0) {
+        isDeleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        setTimeout(tick, 350);
+        return;
+      }
+      setTimeout(tick, 35);
+    }
+  };
+
+  tick();
+};
+
 /* =========================================
    5. 이벤트 리스너 등록 및 초기화
    - addEventListener 선택 이유: HTML 마크업과 JS 동작을 완전히 분리하여
      유지보수성을 높이고, 동일 요소에 복수의 핸들러를 안전하게 제어하기 위함.
    ========================================= */
 const init = () => {
-  renderTheme();
+  renderTheme(false);
+  startTypingEffect();
 
-  // 1) 다크 모드 토글 이벤트
+  // 1) 다크 모드 토글 이벤트 및 시스템 테마 변경 감지
   themeToggleBtn.addEventListener('click', () => {
     appState.theme = appState.theme === 'light' ? 'dark' : 'light';
-    renderTheme();
+    renderTheme(true);
+  });
+
+  systemDarkMediaQuery.addEventListener('change', (event) => {
+    if (!localStorage.getItem(THEME_STORAGE_KEY)) {
+      appState.theme = event.matches ? 'dark' : 'light';
+      renderTheme(false);
+    }
   });
 
   // 2) 햄버거 메뉴 토글 및 ESC 키보드 닫기 접근성 지원
@@ -316,19 +455,23 @@ const init = () => {
 
   fadeElements.forEach((el) => observer.observe(el));
 
-  // 8) 실시간 입력 시 에러 메시지 초기화 및 폼 제출 이벤트
+  // 8) 실시간 입력 시 에러 메시지 초기화 및 Formspree 폼 제출 이벤트
   [nameInput, emailInput, messageInput].forEach((input) => {
     input.addEventListener('input', () => {
-      formSuccessMsg.textContent = '';
+      if (appState.formStatus !== 'idle') {
+        appState.formStatus = 'idle';
+        appState.formMessage = '';
+        renderFormStatus();
+      }
       validateForm();
     });
   });
 
-  contactForm.addEventListener('submit', (event) => {
+  contactForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (appState.formStatus === 'submitting') return;
     if (validateForm()) {
-      formSuccessMsg.textContent = '메시지가 성공적으로 전송되었습니다. 감사합니다!';
-      contactForm.reset();
+      await submitContactForm();
     }
   });
 

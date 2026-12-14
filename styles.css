@@ -47,6 +47,23 @@ body.dark-mode {
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
+/* 시스템 다크 모드 자동 감지 (사용자가 라이트 모드를 명시 선택하지 않은 경우) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-color: #0f172a;
+    --bg-secondary: #1e293b;
+    --text-color: #f1f5f9;
+    --text-muted: #94a3b8;
+    --primary-color: #3b82f6;
+    --primary-hover: #60a5fa;
+    --border-color: #334155;
+    --card-bg: #1e293b;
+    --header-scrolled-bg: rgba(15, 23, 42, 0.92);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
 /* =========================================
    2. 기본 리셋 & 공통 스타일 (모바일 퍼스트)
    ========================================= */
@@ -144,6 +161,12 @@ img {
   background-color: var(--primary-color);
   color: #ffffff;
   transform: translateY(-2px);
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .btn-full {
@@ -274,7 +297,22 @@ img {
   color: var(--primary-color);
   font-weight: 700;
   font-size: 1rem;
+  min-height: 1.6em;
   margin-bottom: 0.5rem;
+}
+
+.hero-subtitle.typing-active::after {
+  content: '|';
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--primary-color);
+  animation: blink-cursor 0.8s steps(2, start) infinite;
+}
+
+@keyframes blink-cursor {
+  to {
+    visibility: hidden;
+  }
 }
 
 .hero-title {
@@ -549,6 +587,10 @@ img {
   font-weight: 500;
   text-align: center;
   margin-top: 1rem;
+}
+
+.success-msg.is-error {
+  color: var(--error-color);
 }
 
 /* =========================================
